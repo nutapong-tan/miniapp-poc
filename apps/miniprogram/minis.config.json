@@ -1,0 +1,24 @@
+{
+  "clientKey": "mnz5x6p19k1l3sm8",
+  "appId": "7631102805713078288",
+  "version": "0.1.2",
+  "dev": {
+    "host": "localhost",
+    "port": 3000
+  },
+  "build": {
+    "htmlEntry": "index.html",
+    "outputDir": "."
+  },
+  "navbar": {
+    "lightModeBgColor": "#000000",
+    "darkModeBgColor": "#000000"
+  },
+  "domain": {
+    "allowList": [
+      "https://vod.dev-ing.cloud",
+      "https://connect.tiktok-minis.com",
+      "https://poriferous-semiautomatically-liana.ngrok-free.dev"
+    ]
+  }
+}

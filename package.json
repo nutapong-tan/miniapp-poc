@@ -1,0 +1,27 @@
+{
+  "name": "miniapp-poc",
+  "version": "0.0.0",
+  "private": true,
+  "packageManager": "pnpm@10.33.2",
+  "engines": {
+    "node": ">=22.0.0",
+    "pnpm": ">=10.0.0"
+  },
+  "scripts": {
+    "build": "pnpm -r build",
+    "build:tiktok-minis": "pnpm --filter @miniapp/shared build && pnpm --filter @miniapp/miniprogram build:tiktok-minis",
+    "typecheck": "pnpm --filter @miniapp/shared build && pnpm -r --filter @miniapp/backend --filter @miniapp/miniprogram typecheck",
+    "dev:backend": "pnpm --filter @miniapp/shared build && pnpm --filter @miniapp/backend dev",
+    "dev:miniprogram": "pnpm --filter @miniapp/shared build && pnpm --filter @miniapp/miniprogram dev",
+    "dev": "pnpm --filter @miniapp/shared build && pnpm -r --parallel --filter @miniapp/backend --filter @miniapp/miniprogram dev",
+    "dev:db": "docker compose up -d firestore",
+    "dev:db:stop": "docker compose stop firestore",
+    "dev:db:logs": "docker compose logs -f firestore",
+    "seed": "pnpm --filter @miniapp/backend seed",
+    "clean": "node -e \"const fs=require('fs');const paths=['apps/backend/dist','apps/miniprogram/.output','apps/miniprogram/.vinxi','packages/shared/dist','packages/shared/tsconfig.tsbuildinfo','.turbo','coverage'];for(const p of paths){fs.rmSync(p,{recursive:true,force:true});console.log('removed',p)}\"",
+    "postinstall": "pnpm --filter @miniapp/shared build"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.2"
+  }
+}

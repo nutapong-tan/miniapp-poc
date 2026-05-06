@@ -1,0 +1,15 @@
+services:
+  firestore:
+    image: mtlynch/firestore-emulator:latest
+    container_name: miniapp-poc-firestore-emulator
+    restart: unless-stopped
+    environment:
+      FIRESTORE_PROJECT_ID: ${FIRESTORE_PROJECT_ID:-reelike-minis-poc}
+      PORT: '8080'
+    ports:
+      - '8080:8080'
+    healthcheck:
+      test: ['CMD', 'wget', '-qO-', 'http://localhost:8080/']
+      interval: 5s
+      timeout: 5s
+      retries: 5
